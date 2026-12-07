@@ -85,11 +85,26 @@
   .lock p{color:var(--muted);margin:0 0 18px}
   .lock input{text-align:center;letter-spacing:6px;font-size:1.2rem;max-width:220px;margin:0 auto 12px;display:block}
 
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+  .stats{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:18px}
   @media (max-width:700px){.stats{grid-template-columns:1fr}}
+
+  /* Meta da campanha */
+  .campanha{margin-bottom:16px;padding:22px 24px}
+  .meta small{color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px;font-size:.72rem}
+  .meta-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+  .meta-valor{margin-top:6px;color:var(--muted);font-size:.9rem}
+  .meta-valor b{font-family:Merriweather,Georgia,serif;font-size:1.6rem;color:var(--navy);font-variant-numeric:tabular-nums}
+  .meta-pct{font-family:Merriweather,Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--navy);font-variant-numeric:tabular-nums}
+  .meta-track{position:relative;height:14px;background:var(--navy-soft);border-radius:7px;margin:14px 0 10px;cursor:default}
+  .meta-track i{display:block;height:100%;width:0;background:var(--navy);border-radius:7px;transition:width .6s ease}
+  .meta-track.done i{background:var(--wa)}
+  .meta-tip{position:absolute;bottom:calc(100% + 8px);left:0;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.78rem;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+  .meta-track:hover .meta-tip{opacity:1}
+  .meta-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
+  .meta-foot b{color:var(--navy);font-variant-numeric:tabular-nums}
   .stat{background:var(--card);border-radius:var(--radius);padding:18px 20px;box-shadow:0 1px 2px rgba(27,43,75,.06)}
   .stat small{color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px;font-size:.72rem}
-  .stat b{display:block;font-family:Merriweather,Georgia,serif;font-size:1.6rem;color:var(--navy);margin-top:6px}
+  .stat > b{display:block;font-family:Merriweather,Georgia,serif;font-size:1.6rem;color:var(--navy);margin-top:6px}
   .bar{height:6px;background:var(--navy-soft);border-radius:4px;margin-top:10px;overflow:hidden}
   .bar i{display:block;height:100%;background:var(--wa);width:0;transition:width .3s}
 
@@ -170,6 +185,25 @@
 <main>
   <!-- ============ ABA: OFERTAR ============ -->
   <section class="panel active" id="panel-ofertar">
+    <div class="card narrow campanha">
+      <div class="meta" id="pub-meta">
+        <div class="meta-head">
+          <div>
+            <small>Comprometido por mês</small>
+            <div class="meta-valor"><b id="pub-total">R$ 0,00</b> <span>de <span class="meta-alvo">R$ 3.000,00</span></span></div>
+          </div>
+          <div class="meta-pct" id="pub-pct">0%</div>
+        </div>
+        <div class="meta-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pub-track">
+          <i id="pub-fill"></i>
+          <div class="meta-tip" id="pub-tip"></div>
+        </div>
+        <div class="meta-foot">
+          <span><b id="pub-qtd">0</b> <span id="pub-qtd-lbl">ofertantes</span></span>
+          <span id="pub-falta">Faltam R$ 3.000,00 para a meta</span>
+        </div>
+      </div>
+    </div>
     <div class="card narrow">
       <div id="form-wrap">
         <div class="intro">
@@ -247,8 +281,25 @@
     <div id="admin" class="hidden">
       <div class="banner hidden" id="banner"></div>
       <div class="stats">
-        <div class="stat"><small>Ofertantes</small><b id="st-qtd">0</b></div>
-        <div class="stat"><small>Total mensal compromissado</small><b id="st-total">R$ 0,00</b></div>
+        <div class="stat stat-wide">
+          <div class="meta" id="adm-meta">
+        <div class="meta-head">
+          <div>
+            <small>Comprometido por mês</small>
+            <div class="meta-valor"><b id="adm-total">R$ 0,00</b> <span>de <span class="meta-alvo">R$ 3.000,00</span></span></div>
+          </div>
+          <div class="meta-pct" id="adm-pct">0%</div>
+        </div>
+        <div class="meta-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="adm-track">
+          <i id="adm-fill"></i>
+          <div class="meta-tip" id="adm-tip"></div>
+        </div>
+        <div class="meta-foot">
+          <span><b id="adm-qtd">0</b> <span id="adm-qtd-lbl">ofertantes</span></span>
+          <span id="adm-falta">Faltam R$ 3.000,00 para a meta</span>
+        </div>
+      </div>
+        </div>
         <div class="stat">
           <small>Lembretes de <span id="st-mes"></span></small>
           <b id="st-env">0 / 0</b>
@@ -372,8 +423,9 @@
        e a senha é o PIN_LOCAL abaixo.
    ===================================================================== */
 const CONFIG = {
-  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyBiMi2u3RX6t0xF0XxjrgljQ-9h4hgkK0WINuzDnJWyLetrLa7kewlw5mwxIdUx6-e/exec',          // ex.: 'https://script.google.com/macros/s/XXXX/exec'
-  PIN_LOCAL: '1701'
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxYQjAZnnR3oybhuyrEtWLrQV62crBhIJ87b5OxOtnMFc-oLgUpbX32IZdwW27kPCHF/exec',          // ex.: 'https://script.google.com/macros/s/XXXX/exec'
+  PIN_LOCAL: '1701',
+  META: 3000               // alvo mensal da campanha, em reais
 };
 
 const DEFAULT_TEMPLATE =
@@ -461,6 +513,39 @@ async function sincronizar(){
   return true;
 }
 
+/* ------------------------- meta da campanha ------------------------- */
+function renderMeta(pref, total, qtd){
+  const meta = CONFIG.META, pct = meta ? total/meta*100 : 0, falta = Math.max(meta - total, 0);
+  $('#'+pref+'-total').textContent = brl(total);
+  $('#'+pref+'-pct').textContent = (pct>=100 ? Math.floor(pct) : pct.toFixed(pct<10 && pct>0 ? 1 : 0).replace('.',',')) + '%';
+  $('#'+pref+'-qtd').textContent = qtd;
+  $('#'+pref+'-qtd-lbl').textContent = qtd===1 ? 'ofertante' : 'ofertantes';
+  $('#'+pref+'-falta').textContent = falta>0 ? `Faltam ${brl(falta)} para a meta` : 'Meta alcançada! Glória a Deus! 🎉';
+  const tr = $('#'+pref+'-track'), w = Math.min(pct,100);
+  tr.classList.toggle('done', pct>=100);
+  tr.setAttribute('aria-valuenow', Math.round(w));
+  tr.setAttribute('aria-label', `${brl(total)} de ${brl(meta)} (${Math.round(pct)}%)`);
+  $('#'+pref+'-fill').style.width = (total>0 ? Math.max(w,1.5) : 0) + '%';
+  const tip = $('#'+pref+'-tip');
+  tip.textContent = `${brl(total)} de ${brl(meta)} · ${qtd} ${qtd===1?'ofertante':'ofertantes'}`;
+  tip.style.left = Math.min(Math.max(w,12),88) + '%';
+}
+$$('.meta-alvo').forEach(e => e.textContent = brl(CONFIG.META));
+let resumo = { total: 0, quantidade: 0 };
+async function carregarResumo(){
+  if(remoto()){
+    try{
+      const r = await fetch(CONFIG.SCRIPT_URL + '?resumo=1&t=' + Date.now());
+      const j = await r.json();
+      if(j.ok) resumo = { total: Number(j.total)||0, quantidade: Number(j.quantidade)||0 };
+    }catch(e){ /* mantém o último valor */ }
+  } else {
+    resumo = { total: registros.reduce((s,r)=>s+(Number(r.valor)||0),0), quantidade: registros.length };
+  }
+  renderMeta('pub', resumo.total, resumo.quantidade);
+}
+carregarResumo();
+
 /* ------------------------- abas ------------------------- */
 $$('.tab').forEach(b => b.addEventListener('click', () => {
   $$('.tab').forEach(x => x.setAttribute('aria-selected', x===b));
@@ -511,6 +596,8 @@ $('#oferta-form').addEventListener('submit', async ev => {
   try{
     if(remoto()){ await post({ acao:'novo', registro: reg }); registros.push(reg); LS.set('cache_remoto', registros); }
     else { registros.push(reg); salvarRegistros(); }
+    resumo.total += v; resumo.quantidade += 1; renderMeta('pub', resumo.total, resumo.quantidade);
+    if(remoto()) setTimeout(carregarResumo, 2500);
     $('#thanks-nome').textContent = nome;
     $('#thanks-valor').textContent = brl(v);
     $('#form-wrap').classList.add('hidden'); $('#thanks').classList.remove('hidden');
@@ -627,8 +714,7 @@ function enviadoEsteMes(r){ return r.ultimoEnvio === mesKey(); }
 function renderAdmin(){
   const total = registros.reduce((s,r)=>s+(Number(r.valor)||0),0);
   const env = registros.filter(enviadoEsteMes).length;
-  $('#st-qtd').textContent = registros.length;
-  $('#st-total').textContent = brl(total);
+  renderMeta('adm', total, registros.length);
   $('#st-mes').textContent = mesNome();
   $('#st-env').textContent = `${env} / ${registros.length}`;
   $('#st-bar').style.width = registros.length ? (env/registros.length*100)+'%' : '0';
